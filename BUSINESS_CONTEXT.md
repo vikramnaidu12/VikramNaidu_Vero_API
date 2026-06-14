@@ -1,4 +1,4 @@
-# Business Context
+**# Business Context
 
 ## Who Vero Is
 
@@ -42,4 +42,4 @@ to figure out what is intentional and what is a mistake.
 ## What We Are Not Asking For
 
 No Spring Security. No caching layer. No microservices split. No deployment pipeline.
-Fix what is broken, complete what is incomplete, document what you decided and why.
+Fix what is broken, complete what is incomplete, document what you decided and why.**

@@ -66,7 +66,7 @@ public class TransactionServiceImpl implements TransactionService {
         LocalDate endOfMonth = startOfMonth.withDayOfMonth(startOfMonth.lengthOfMonth());
 
         return repository.findAll().stream()
-                .filter(t -> t.getTransactionDate().isAfter(startOfMonth)
+                .filter(t -> !t.getTransactionDate().isBefore(startOfMonth)
                         && !t.getTransactionDate().isAfter(endOfMonth))
                 .collect(Collectors.groupingBy(
                         Transaction::getCategory,
@@ -77,9 +77,5 @@ public class TransactionServiceImpl implements TransactionService {
     @Override
     public Map<Category, BigDecimal> getTopSpendingCategories(List<Transaction> transactions, int topN) {
         return BudgetCalculator.getTopSpendingCategories(transactions, topN);
-    }
-
-    public List<Transaction> getCategoryTransactionsForMonth(Category category, int year, int month) {
-        return repository.findByCategoryAndMonth(category, year, month);
     }
 }

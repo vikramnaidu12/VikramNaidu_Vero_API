@@ -24,14 +24,65 @@ package com.vero.api;
  * including what the tool got wrong or what you changed.
  */
 
+import com.vero.api.model.Category;
+import com.vero.api.model.Transaction;
+import com.vero.api.util.BudgetCalculator;
 import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class TransactionCandidateTest {
 
     @Test
-    void placeholder_removeThisWhenYouHaveRealTests() {
-        // Replace this test with tests that cover the behaviour you implemented.
-        assertTrue(true);
+    void emptyTransactionList_returnsEmptyMap() {
+        Map<Category, BigDecimal> result =
+                BudgetCalculator.getTopSpendingCategories(List.of(), 3);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void topNZero_returnsEmptyMap() {
+        Transaction transaction = Transaction.builder()
+                .category(Category.FOOD)
+                .amount(new BigDecimal("100"))
+                .transactionDate(LocalDate.now())
+                .build();
+
+        Map<Category, BigDecimal> result =
+                BudgetCalculator.getTopSpendingCategories(
+                        List.of(transaction), 0);
+
+        assertTrue(result.isEmpty());
+    }
+
+    @Test
+    void sameCategoryTransactions_areSummedCorrectly() {
+
+        Transaction t1 = Transaction.builder()
+                .category(Category.FOOD)
+                .amount(new BigDecimal("100"))
+                .transactionDate(LocalDate.now())
+                .build();
+
+        Transaction t2 = Transaction.builder()
+                .category(Category.FOOD)
+                .amount(new BigDecimal("50"))
+                .transactionDate(LocalDate.now())
+                .build();
+
+        Map<Category, BigDecimal> result =
+                BudgetCalculator.getTopSpendingCategories(
+                        List.of(t1, t2), 5);
+
+        assertEquals(
+                new BigDecimal("150"),
+                result.get(Category.FOOD)
+        );
     }
 }
